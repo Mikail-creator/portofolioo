@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Registrasi - Portofolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-title {
+            color: #0b5dd7;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #0b5dd7;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #0b5dd7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #084bb0;
+        }
+
+        .toggle-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .toggle-text span {
+            color: #0b5dd7;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .toggle-text span:hover {
+            text-decoration: underline;
+        }
+
+        /* Logic untuk menyembunyikan form */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="loginSection">
+            <div class="header-title">Masuk ke Portofolio</div>
+            <form id="formLogin">
+                <div class="input-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Masukkan username" required>
+                </div>
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn-submit">Masuk</button>
+            </form>
+            <div class="toggle-text">
+                Belum punya akun? <span onclick="toggleForm()">Daftar di sini</span>
+            </div>
+        </div>
+
+        <div id="registerSection" class="hidden">
+            <div class="header-title">Buat Akun Baru</div>
+            <form id="formRegister">
+                <div class="input-group">
+                    <label for="regUsername">Username Baru</label>
+                    <input type="text" id="regUsername" placeholder="Buat username" required>
+                </div>
+                <div class="input-group">
+                    <label for="regPassword">Password Baru</label>
+                    <input type="password" id="regPassword" placeholder="Buat password" required>
+                </div>
+                <button type="submit" class="btn-submit">Daftar</button>
+            </form>
+            <div class="toggle-text">
+                Sudah punya akun? <span onclick="toggleForm()">Masuk di sini</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const loginSection = document.getElementById('loginSection');
+        const registerSection = document.getElementById('registerSection');
+
+        // Fungsi untuk pindah-pindah antara tampilan Login dan Register
+        function toggleForm() {
+            loginSection.classList.toggle('hidden');
+            registerSection.classList.toggle('hidden');
+        }
+
+        // LOGIKA REGISTRASI
+        document.getElementById('formRegister').addEventListener('submit', function(event) {
+            event.preventDefault(); // Biar halaman nggak me-refresh
+
+            const user = document.getElementById('regUsername').value;
+            const pass = document.getElementById('regPassword').value;
+
+            // Cek apakah username sudah ada di localStorage
+            if(localStorage.getItem(user)) {
+                alert('Username sudah dipakai! Ganti yang lain bro.');
+            } else {
+                // Simpan data ke localStorage browser
+                localStorage.setItem(user, pass);
+                alert('Registrasi berhasil! Silakan login pakai akun baru lu.');
+                
+                // Kosongin inputan form
+                document.getElementById('formRegister').reset();
+                
+                // Balik ke tampilan login
+                toggleForm();
+            }
+        });
+
+        // LOGIKA LOGIN
+        document.getElementById('formLogin').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const user = document.getElementById('loginUsername').value;
+            const pass = document.getElementById('loginPassword').value;
+
+            // Ambil password dari localStorage berdasarkan username yang diinput
+            const storedPass = localStorage.getItem(user);
+
+            // Cocokkan data
+            if (storedPass) {
+                if (storedPass === pass) {
+                    alert('Login Berhasil!');
+                    // Ganti 'index.html' sesuai nama file portofolio lu
+                    window.location.href = 'index.html'; 
+                } else {
+                    alert('Password lu salah, bro!');
+                }
+            } else {
+                alert('Username nggak ketemu! Lu udah daftar belum?');
+            }
+        });
+    </script>
+
+</body>
+</html>

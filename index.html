@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Portofolio Muhammad Mikail</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        /* Menyesuaikan warna biru dengan header portofolio lu */
+        .login-header {
+            color: #0b5dd7; 
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #0b5dd7;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #0b5dd7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background-color: #084bb0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-header">
+            Masuk ke Portofolio
+        </div>
+        
+        <form id="formLogin">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Masukkan username" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Masukkan password" required>
+            </div>
+            
+            <button type="submit" class="login-btn">Masuk</button>
+        </form>
+    </div>
+
+    <script>
+        // Logika sederhana buat pindah halaman setelah klik tombol Masuk
+        document.getElementById('formLogin').addEventListener('submit', function(event) {
+            // Mencegah form me-refresh halaman bawaan html
+            event.preventDefault(); 
+
+            // PENTING: Ganti 'index.html' dengan nama file portofolio lu yang bener
+            // Contoh: kalau nama file portofolio lu 'portofolio.html', ganti jadi 'portofolio.html'
+            window.location.href = 'https://mikail-creator.github.io/html-css.project/'; 
+        });
+    </script>
+
+</body>
+</html>
